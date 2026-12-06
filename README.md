@@ -156,6 +156,20 @@ Na placa, só o `main.py` fica como texto. Os outros módulos são gravados **pr
 
 ## Instalação
 
+### Jeito rápido: imagem pronta
+
+Na página de [Releases](https://github.com/murilorezende/mini-pc-esp32/releases) há um `.bin` com a flash inteira (4 MB): MicroPython v1.29.0 e o Mini PC já instalado. Basta gravá-lo no **endereço 0**:
+
+```bash
+pip install esptool
+esptool.py --chip esp32 --port PORTA erase_flash
+esptool.py --chip esp32 --port PORTA --baud 460800 write_flash 0 mini-pc-esp32-v1.0.0.bin
+```
+
+Pelo navegador: abra o ESPTool da Spacehuhn (<https://esptool.spacehuhn.com/>) no Chrome ou no Edge, clique em **Connect**, depois em **Erase**, selecione o `.bin` com offset **`0x0`** e clique em **Program**.
+
+A imagem é para ESP32 com 4 MB de flash. Para placas diferentes, ou para instalar a partir do código, siga os passos abaixo.
+
 ### 1. Instale as ferramentas no computador
 
 ```bash
